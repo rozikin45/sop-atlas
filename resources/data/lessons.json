@@ -1,0 +1,227 @@
+{
+  "categories": [
+    {
+      "id": "tappingbox",
+      "name": "Tappingbox",
+      "color": "#c85843",
+      "icon": "box",
+      "description": "Kenali perangkat dan alur operasionalnya."
+    },
+    {
+      "id": "server",
+      "name": "Server & Linux",
+      "color": "#71907b",
+      "icon": "server",
+      "description": "Rawat layanan dan lingkungan Linux."
+    },
+    {
+      "id": "database",
+      "name": "Database",
+      "color": "#c49a4c",
+      "icon": "database",
+      "description": "Pahami, periksa, dan kelola data."
+    },
+    {
+      "id": "jaringan",
+      "name": "Jaringan",
+      "color": "#789eab",
+      "icon": "network",
+      "description": "Hubungkan perangkat dengan dunia."
+    },
+    {
+      "id": "integrasi",
+      "name": "Integrasi API",
+      "color": "#8b83a3",
+      "icon": "code",
+      "description": "Satukan layanan melalui pertukaran data."
+    },
+    {
+      "id": "toolbox",
+      "name": "Toolbox",
+      "color": "#b38b72",
+      "icon": "wrench",
+      "description": "Peralatan kecil untuk pekerjaan besar."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "update-notif-tappingbox",
+      "category_id": "tappingbox",
+      "title": "Update Notif Tappingbox",
+      "summary": "Perbarui layanan notifikasi dan pastikan Tappingbox kembali terhubung.",
+      "duration": 5,
+      "difficulty": "pemula",
+      "tags": [
+        "update",
+        "notif",
+        "ssh"
+      ],
+      "content": "**Server Target:** `vpn.subaga.co.id` atau `202.152.61.167`\n\nBerikut adalah langkah-langkah untuk melakukan update notifikasi pada Tappingbox:\n\n1. Masuk ke SSH Tappingbox.\n2. Login dengan user dan password.\n3. Ketikkan perintah berikut secara berurutan:\n\n```bash\nsudo wget http://pmo.subaga.co.id/openvpn/tools/update-notif\nsudo bash update-notif\n```\nSelesai.",
+      "order": 0,
+      "draft": false
+    },
+    {
+      "id": "repair-nginx",
+      "category_id": "server",
+      "title": "Repair Nginx",
+      "summary": "Periksa dan pulihkan layanan Nginx melalui terminal Linux.",
+      "duration": 5,
+      "difficulty": "pemula",
+      "tags": [
+        "nginx",
+        "repair",
+        "ssh"
+      ],
+      "content": "Jika web Tappingbox mengalami masalah, lakukan repair Nginx dengan langkah berikut:\n\n1. Masuk ke SSH Tappingbox.\n2. Login dengan user dan password.\n3. Pastikan Tapping Box memiliki Tun0 / Mendapatkan koneksi Internet.\n4. Ketikkan perintah berikut:\n\n```bash\nsudo wget http://pmo.subaga.co.id/openvpn/tools/repair_nginx\nsudo bash repair_nginx\n```\n5. Cek kembali web.",
+      "order": 1,
+      "draft": false
+    },
+    {
+      "id": "cek-port-modem-dan-config",
+      "category_id": "jaringan",
+      "title": "Cek Port, Modem, dan Config",
+      "summary": "Kenali port aktif, koneksi modem, dan konfigurasi perangkat.",
+      "duration": 8,
+      "difficulty": "menengah",
+      "tags": [
+        "config",
+        "modem",
+        "nano",
+        "network"
+      ],
+      "content": "Perintah dasar untuk melihat konfigurasi perangkat dan jaringan:\n\n```bash\nls /dev/ttyUSB*                   # Untuk melihat PORT Modem\nls /dev/serial/by-id              # Untuk melihat Modem\nsudo nano /etc/tbv3/tbv3.conf     # Untuk melihat Config Device\nsudo nano /etc/openvpn/client.conf # Untuk melihat Config VPN\nsudo nano /etc/network/interfaces # Untuk melihat IP\nsudo nano /etc/resolv.conf        # Untuk melihat DNS\nsudo /etc/init.d/networking restart # Untuk Merestart Interfaces\nsudo service mysql restart        # Untuk Restart Mysql\n```",
+      "order": 2,
+      "draft": false
+    },
+    {
+      "id": "pengaturan-tanggal-dan-waktu",
+      "category_id": "server",
+      "title": "Pengaturan Tanggal dan Waktu",
+      "summary": "Atur tanggal serta waktu agar pencatatan transaksi tetap sesuai.",
+      "duration": 6,
+      "difficulty": "menengah",
+      "tags": [
+        "date",
+        "crontab",
+        "waktu"
+      ],
+      "content": "Mengubah tanggal dan jam pada sistem Tappingbox:\n\n```bash\nsudo date                                     # Untuk Melihat Tanggal Tapping\nsudo date MMDDYYYY                            # Untuk merubah Tanggal (M=Bulan, D=Tanggal, Y=Tahun)\nsudo date -s HH:MM:SS                         # Untuk merubah Jam (H=Jam, M=Menit, S=Detik)\nsudo date --set=\"2 OCT 2006 18:00:00\"         # Setting Tanggal dan Jam Putty\n```\n\nUntuk membuat jadwal restart otomatis (Crontab):\n```bash\n0 6,8,16,21 * * * /sbin/shutdown -r +5\n```",
+      "order": 3,
+      "draft": false
+    },
+    {
+      "id": "routing-dan-manajemen-file",
+      "category_id": "jaringan",
+      "title": "Routing dan Manajemen File",
+      "summary": "Kelola jalur jaringan, direktori, dan file operasional.",
+      "duration": 7,
+      "difficulty": "lanjutan",
+      "tags": [
+        "routing",
+        "rm",
+        "mv",
+        "ssh"
+      ],
+      "content": "Perintah untuk routing dan manipulasi file:\n\n```bash\nsudo ip route add [IP_YANG_TERBLOKIR]/32 via 10.8.0.1 dev tun0\necho \"Scrip Eror!!\" > /dev/pts/0            # Komunikasi Lewat SSH\nrm -f [nama_file]                          # Untuk Menghapus file/syntax\nsudo mv TGS* ../archives/                  # Untuk Memindahkan File\n```\n\nMelihat data file:\n```bash\nls -l                # Melihat data terakhir\nls *[parameter]*      # Melihat data berdasarkan parameter\n```\n\nCek koneksi database di SSH:\n```bash\njava -jar ConnectionTest.jar\n```",
+      "order": 4,
+      "draft": false
+    },
+    {
+      "id": "menjalankan-script-tappingbox",
+      "category_id": "tappingbox",
+      "title": "Menjalankan Script Tappingbox",
+      "summary": "Jalankan komponen Tappingbox dan periksa status layanannya.",
+      "duration": 12,
+      "difficulty": "lanjutan",
+      "tags": [
+        "tb_exec",
+        "php",
+        "capture"
+      ],
+      "content": "Perintah eksekusi script di direktori `/var/web/tb_exec`:\n\n```bash\nifconfig                          # Untuk Melihat status Sysmon / IP Tappingbox\ncd /var/tbv3/data                 # Untuk melihat Capture\ncd /var/web/tb_exec\nphp LastData.php                 # Melihat Transaksi Terakhir Yang sudah di capture\nsudo nano UpdateLastId.php       # Mengganti Tanggal, bulan, tahun yang mau di update\nphp UpdateLastId.php             # Mengupdate tanggal, bulan, tahun yang sudah di ganti\nphp CaptureData.php              # Untuk Mencapture data dari server WP ke Tappingbox\nsudo php PostTransaction.php     # Untuk Mengirim data dari Tappingbox ke Server Dinas\nphp GetConfig.php                # Untuk melihat Database / port :82\n```\n\nEksekusi script tanpa limit:\n```bash\nfor i in seq 1 10; do sudo php PostTransaction.php; done\nfor i in `seq 1 100`; do php CaptureData.php; done\n```",
+      "order": 5,
+      "draft": false
+    },
+    {
+      "id": "upgrade-syncdataapi-ke-posttransaction",
+      "category_id": "integrasi",
+      "title": "Upgrade SyncDataApi ke PostTransaction",
+      "summary": "Pelajari perpindahan komponen sinkronisasi ke PostTransaction.",
+      "duration": 8,
+      "difficulty": "lanjutan",
+      "tags": [
+        "upgrade",
+        "sync",
+        "crontab"
+      ],
+      "content": "Langkah-langkah upgrade script `SyncDataApi.php` ke `PostTransaction.php`:\n\n1. Masuk CMD / Terminal SSH.\n2. Masuk ke direktori:\n```bash\ncd /var/web/tb_exec\n```\n3. Download dan rename file:\n```bash\nwget http://vpn.subaga.co.id/openvpn/PostTransaction.php.txt\nmv PostTransaction.php.txt PostTransaction.php\n```\n4. Edit crontab:\n```bash\nsudo crontab -e\n```\n5. Ubah `SyncDataApi.php` dengan `PostTransaction.php` sehingga menjadi:\n```text\n*/15 * * * * cd /var/web/tb_exec && php PostTransaction.php\n```\n6. Jalankan manual untuk memastikan berjalan baik:\n```bash\nphp PostTransaction.php\n```",
+      "order": 6,
+      "draft": false
+    },
+    {
+      "id": "query-database-mysql-lokal",
+      "category_id": "database",
+      "title": "Query Database MYSQL Lokal",
+      "summary": "Masuk ke MySQL dan pahami pola query data transaksi lokal.",
+      "duration": 10,
+      "difficulty": "lanjutan",
+      "tags": [
+        "mysql",
+        "query",
+        "database",
+        "delete"
+      ],
+      "content": "Akses database `tap-server` dan lakukan query data:\n\n**1. Entry Access MYSQL DB TAP-SERVER**\n```bash\nmysql -u root -p tap_server\n```\n\n**2. Update stats 0**\n```sql\nupdate receipt set state=0 where receipt_date like '2023-3%';\nupdate receipt set state=0 where receipt_date between '2024-08-01 00:00:00' and '2024-08-28 14:02:59';\n```\n\n**3. Check DB receipt by limit 10**\n```sql\nselect * from receipt order by receipt_date desc limit 10;\n```\n\n**Hapus Data Lokal:**\n```bash\nmysql -u root -p tap_server\n```\n```sql\n-- Untuk Melihat Data Yang Sudah Terkirim\nselect count(*) from receipt where state=1;\n\n-- Untuk Menghapus Data Yang Sudah Terkirim\nDELETE from receipt where state=1;\n\n-- Untuk Menghapus Data Sesuai Period\ndelete from receipt where receipt_date like '2021-09%';\n```",
+      "order": 7,
+      "draft": false
+    },
+    {
+      "id": "konfigurasi-openvpn-via-putty",
+      "category_id": "jaringan",
+      "title": "Konfigurasi OpenVPN via Putty",
+      "summary": "Bangun koneksi VPN untuk mengakses jaringan perangkat.",
+      "duration": 10,
+      "difficulty": "menengah",
+      "tags": [
+        "openvpn",
+        "putty",
+        "vpn"
+      ],
+      "content": "Langkah konfigurasi VPN melalui terminal (Putty):\n\n1. Masuk direktori openvpn:\n```bash\ncd /etc/openvpn\n```\n2. `ls` (Pastikan tidak ada file VPN yang bentrok).\n3. Stop service openvpn:\n```bash\nsudo service openvpn stop\n```\n4. Download config VPN sesuai kota dan ID:\n```bash\nsudo wget http://pmo.subaga.co.id/openvpn/client/[Sesuai_Kota]/[Sesuai_ID]\n```\n5. Ekstrak file:\n```bash\nsudo unzip [sesuai_id]\n```\n6. Start dan cek status service:\n```bash\nsudo service openvpn start\nsudo service openvpn status  # buat cek tun0\nifconfig\n```",
+      "order": 8,
+      "draft": false
+    },
+    {
+      "id": "aplikasi-tambahan-api",
+      "category_id": "toolbox",
+      "title": "Aplikasi Tambahan & API",
+      "summary": "Temukan aplikasi pendukung dan referensi integrasi sehari-hari.",
+      "duration": 5,
+      "difficulty": "pemula",
+      "tags": [
+        "api",
+        "dashboard",
+        "restart"
+      ],
+      "content": "**Restart Notifikasi Dashboard:**\nMasuk Website Tapping -> Masuk ke menu Status -> Notifikasi -> Restart (Untuk restart notifikasi di dashboard).\n\n**Cek Data API Pajak KFC:**\n```text\nhttp://192.168.1.22:8181/api-pajak/list-trans.json?date=DD-MM-YYYY&start=1&end=200\n```\n*Catatan: Ubah `DD-MM-YYYY` sesuai tanggal yang ingin dicek.*",
+      "order": 9,
+      "draft": false
+    },
+    {
+      "id": "rubah-tanggal-dari-database-lokal",
+      "category_id": "database",
+      "title": "Rubah Tanggal Dari Database Lokal",
+      "summary": "Catatan awal penyesuaian tanggal pada database lokal.",
+      "duration": 5,
+      "difficulty": "lanjutan",
+      "tags": [
+        "database",
+        "tanggal",
+        "draft"
+      ],
+      "content": "> Materi ini masih berupa catatan awal dan belum menjadi panduan lengkap.\n\n*Catatan: Bagian ini belum diselesaikan di catatan asli. Silakan tambahkan langkah-langkahnya di sini.*\n\n1. Masuk ke database lokal...\n2. ...\n```",
+      "order": 10,
+      "draft": true
+    }
+  ]
+}

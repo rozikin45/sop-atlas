@@ -1,0 +1,229 @@
+{
+  "labs": [
+    {
+      "id": "repair-nginx",
+      "title": "Repair Nginx",
+      "summary": "Website latihan tidak bisa dibuka. Temukan penyebabnya, pulihkan Nginx, lalu buktikan website sudah merespons.",
+      "category_id": "server",
+      "lesson_id": "repair-nginx",
+      "difficulty": "pemula",
+      "duration": 5,
+      "published": true,
+      "initial_message": "Simulasi lokal Repair Nginx. Web atlas.local belum merespons. Ketik help untuk melihat perintah.",
+      "success_message": "Berhasil! Konfigurasi valid, Nginx aktif, dan website merespons HTTP 200.",
+      "conditions": [
+        {
+          "id": "running",
+          "label": "Layanan Nginx aktif",
+          "initial": false
+        }
+      ],
+      "goals": [
+        {
+          "id": "status",
+          "title": "Periksa layanannya",
+          "description": "Cari tahu kondisi Nginx.",
+          "hint": "Periksa apakah layanan Nginx sudah berjalan.",
+          "command": "systemctl status nginx"
+        },
+        {
+          "id": "config",
+          "title": "Uji konfigurasi",
+          "description": "Pastikan konfigurasinya valid.",
+          "hint": "Uji konfigurasi sebelum memulai layanan.",
+          "command": "nginx -t"
+        },
+        {
+          "id": "start",
+          "title": "Nyalakan Nginx",
+          "description": "Pulihkan layanan web.",
+          "hint": "Konfigurasi valid. Mulai layanan Nginx.",
+          "command": "systemctl start nginx"
+        },
+        {
+          "id": "http",
+          "title": "Buktikan bisa diakses",
+          "description": "Dapatkan respons HTTP 200.",
+          "hint": "Pastikan web merespons dengan memeriksa header HTTP.",
+          "command": "curl -I http://atlas.local"
+        }
+      ],
+      "commands": [
+        {
+          "inputs": [
+            "systemctl status nginx",
+            "systemctl status nginx.service",
+            "service nginx status"
+          ],
+          "output": "● nginx.service — Nginx web server\n   Active: inactive (dead)",
+          "kind": "info",
+          "when": [
+            {
+              "condition_id": "running",
+              "value": false
+            }
+          ],
+          "effects": [],
+          "completes": [
+            "status"
+          ],
+          "invalidates": []
+        },
+        {
+          "inputs": [
+            "systemctl status nginx",
+            "systemctl status nginx.service",
+            "service nginx status"
+          ],
+          "output": "● nginx.service — Nginx web server\n   Active: active (running)",
+          "kind": "info",
+          "when": [
+            {
+              "condition_id": "running",
+              "value": true
+            }
+          ],
+          "effects": [],
+          "completes": [
+            "status"
+          ],
+          "invalidates": []
+        },
+        {
+          "inputs": [
+            "nginx -t"
+          ],
+          "output": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful",
+          "kind": "success",
+          "when": [],
+          "effects": [],
+          "completes": [
+            "config"
+          ],
+          "invalidates": []
+        },
+        {
+          "inputs": [
+            "systemctl start nginx",
+            "systemctl start nginx.service",
+            "service nginx start"
+          ],
+          "output": "Layanan Nginx berhasil dimulai.",
+          "kind": "success",
+          "when": [],
+          "effects": [
+            {
+              "condition_id": "running",
+              "value": true
+            }
+          ],
+          "completes": [
+            "start"
+          ],
+          "invalidates": [
+            "http"
+          ]
+        },
+        {
+          "inputs": [
+            "systemctl restart nginx",
+            "systemctl restart nginx.service",
+            "service nginx restart"
+          ],
+          "output": "Layanan Nginx berhasil dimulai ulang.",
+          "kind": "success",
+          "when": [],
+          "effects": [
+            {
+              "condition_id": "running",
+              "value": true
+            }
+          ],
+          "completes": [
+            "start"
+          ],
+          "invalidates": [
+            "http"
+          ]
+        },
+        {
+          "inputs": [
+            "systemctl stop nginx",
+            "systemctl stop nginx.service",
+            "service nginx stop"
+          ],
+          "output": "Layanan Nginx dihentikan. Jalankan kembali dan periksa respons HTTP.",
+          "kind": "info",
+          "when": [],
+          "effects": [
+            {
+              "condition_id": "running",
+              "value": false
+            }
+          ],
+          "completes": [],
+          "invalidates": [
+            "start",
+            "http"
+          ]
+        },
+        {
+          "inputs": [
+            "curl -I http://atlas.local",
+            "curl -I http://atlas.local/",
+            "curl -I http://localhost",
+            "curl -I http://localhost/",
+            "curl --head http://atlas.local",
+            "curl --head http://atlas.local/",
+            "curl --head http://localhost",
+            "curl --head http://localhost/"
+          ],
+          "output": "curl: (7) Failed to connect: layanan Nginx belum berjalan.",
+          "kind": "error",
+          "when": [
+            {
+              "condition_id": "running",
+              "value": false
+            }
+          ],
+          "effects": [],
+          "completes": [],
+          "invalidates": [
+            "http"
+          ]
+        },
+        {
+          "inputs": [
+            "curl -I http://atlas.local",
+            "curl -I http://atlas.local/",
+            "curl -I http://localhost",
+            "curl -I http://localhost/",
+            "curl --head http://atlas.local",
+            "curl --head http://atlas.local/",
+            "curl --head http://localhost",
+            "curl --head http://localhost/"
+          ],
+          "output": "HTTP/1.1 200 OK\nServer: nginx\nContent-Type: text/html\nX-Atlas-Lab: simulated",
+          "kind": "success",
+          "when": [
+            {
+              "condition_id": "running",
+              "value": true
+            }
+          ],
+          "effects": [],
+          "completes": [
+            "http"
+          ],
+          "invalidates": []
+        }
+      ],
+      "success_when": [
+        {
+          "condition_id": "running",
+          "value": true
+        }
+      ]
+    }
+  ]
+}
