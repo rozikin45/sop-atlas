@@ -19,6 +19,18 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 Buka http://localhost:8000. Untuk pengembangan frontend, jalankan `npm run dev` di terminal kedua. Jalankan `npm run build` setelah mengubah aset produksi. Document root Nginx/Apache harus mengarah ke **public/**.
 
+### GitHub Codespaces
+
+Repository sudah menyediakan konfigurasi `.devcontainer`. Saat Codespace dibuat, Composer dependencies, npm dependencies, `.env`, application key, dan aset Vite akan dipasang otomatis.
+
+Setelah proses setup selesai, jalankan:
+
+```bash
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+Buka port `8000` melalui panel **Ports** Codespaces. Karena aset produksi dibangun saat setup, CSS tidak bergantung pada Vite development server.
+
 ## Penjelajahan dan membaca
 
 - Atlas menampilkan maksimal enam portal pada satu halaman dunia. Tombol sebelumnya/berikutnya dan pemilih dunia menjangkau seluruh bab; tautan contohnya `/?world=2`.
