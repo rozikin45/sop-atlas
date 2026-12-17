@@ -1,0 +1,131 @@
+{
+  "_three-CeWQo3rO.js": {
+    "file": "assets/three-CeWQo3rO.js",
+    "name": "three"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-ext-wght-normal.woff2": {
+    "file": "assets/manrope-cyrillic-ext-wght-normal-CjXd_BBD.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2": {
+    "file": "assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-greek-wght-normal.woff2": {
+    "file": "assets/manrope-greek-wght-normal-DYTlBpHj.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2": {
+    "file": "assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2": {
+    "file": "assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-vietnamese-wght-normal.woff2": {
+    "file": "assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-normal.woff2": {
+    "file": "assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2",
+    "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2": {
+    "file": "assets/newsreader-latin-wght-normal-CCVVNp6i.woff2",
+    "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/newsreader/files/newsreader-vietnamese-wght-normal.woff2": {
+    "file": "assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2",
+    "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-vietnamese-wght-normal.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-1tv-I4-z.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/css/atlas-map.css": {
+    "file": "assets/atlas-map-BV1iw7cC.css",
+    "src": "resources/css/atlas-map.css",
+    "isEntry": true,
+    "name": "atlas-map",
+    "names": [
+      "atlas-map.css"
+    ]
+  },
+  "resources/css/developer.css": {
+    "file": "assets/developer-BrbKMfVP.css",
+    "src": "resources/css/developer.css",
+    "isEntry": true,
+    "name": "developer",
+    "names": [
+      "developer.css"
+    ]
+  },
+  "resources/css/pages.css": {
+    "file": "assets/pages-BgCQJ0Ds.css",
+    "src": "resources/css/pages.css",
+    "isEntry": true,
+    "name": "pages",
+    "names": [
+      "pages.css"
+    ]
+  },
+  "resources/css/subatlas.css": {
+    "file": "assets/subatlas-3BCOIYDG.css",
+    "src": "resources/css/subatlas.css",
+    "isEntry": true,
+    "name": "subatlas",
+    "names": [
+      "subatlas.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BwXxoe4G.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/lab.tsx",
+      "resources/js/world.js"
+    ],
+    "css": [
+      "assets/app-BzBAId1V.css"
+    ],
+    "assets": [
+      "assets/manrope-cyrillic-ext-wght-normal-CjXd_BBD.woff2",
+      "assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
+      "assets/manrope-greek-wght-normal-DYTlBpHj.woff2",
+      "assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2",
+      "assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2",
+      "assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+      "assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2",
+      "assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2",
+      "assets/newsreader-latin-wght-normal-CCVVNp6i.woff2"
+    ]
+  },
+  "resources/js/lab.tsx": {
+    "file": "assets/lab-Dsz6vjkl.js",
+    "name": "lab",
+    "src": "resources/js/lab.tsx",
+    "isEntry": true,
+    "isDynamicEntry": true,
+    "css": [
+      "assets/lab-TUaJXz3e.css"
+    ]
+  },
+  "resources/js/world.js": {
+    "file": "assets/world-7YD_341_.js",
+    "name": "world",
+    "src": "resources/js/world.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three-CeWQo3rO.js",
+      "resources/js/app.js"
+    ]
+  }
+}
